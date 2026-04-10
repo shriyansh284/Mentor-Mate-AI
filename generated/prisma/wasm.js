@@ -136,6 +136,31 @@ exports.Prisma.UserScalarFieldEnum = {
   skills: 'skills'
 };
 
+exports.Prisma.TechEventScalarFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  sourceId: 'sourceId',
+  sourceName: 'sourceName',
+  sourceEventId: 'sourceEventId',
+  title: 'title',
+  summary: 'summary',
+  eventUrl: 'eventUrl',
+  registrationUrl: 'registrationUrl',
+  organizer: 'organizer',
+  eventType: 'eventType',
+  mode: 'mode',
+  location: 'location',
+  city: 'city',
+  country: 'country',
+  timezone: 'timezone',
+  tags: 'tags',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  lastSyncedAt: 'lastSyncedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.AssessmentScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
@@ -228,6 +253,7 @@ exports.Prisma.JsonNullValueFilter = {
 
 exports.Prisma.ModelName = {
   User: 'User',
+  TechEvent: 'TechEvent',
   Assessment: 'Assessment',
   Resume: 'Resume',
   CoverLetter: 'CoverLetter',

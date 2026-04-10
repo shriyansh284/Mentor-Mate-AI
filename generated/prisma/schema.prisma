@@ -31,6 +31,35 @@ model User {
   chatSessions ChatSession[]
 }
 
+model TechEvent {
+  id              String    @id @default(cuid())
+  slug            String    @unique
+  sourceId        String
+  sourceName      String
+  sourceEventId   String?
+  title           String
+  summary         String?   @db.Text
+  eventUrl        String
+  registrationUrl String?
+  organizer       String?
+  eventType       String    @default("Tech Event")
+  mode            String    @default("Online")
+  location        String?
+  city            String?
+  country         String?
+  timezone        String?
+  tags            String[]
+  startDate       DateTime
+  endDate         DateTime?
+  lastSyncedAt    DateTime  @default(now())
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([startDate])
+  @@index([sourceId, startDate])
+  @@index([eventType])
+}
+
 model Assessment {
   id             String   @id @default(cuid())
   userId         String

@@ -1,6 +1,7 @@
 import React from "react";
 import { Button } from "./ui/button";
 import {
+  CalendarDays,
   PenBox,
   LayoutDashboard,
   FileText,
@@ -80,6 +81,12 @@ export default async function Header() {
                   <Link href="/interview" className="flex items-center gap-2">
                     <GraduationCap className="h-4 w-4" />
                     Interview Prep
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href="/dashboard#tech-events" className="flex items-center gap-2">
+                    <CalendarDays className="h-4 w-4" />
+                    Tech Events
                   </Link>
                 </DropdownMenuItem>
               </DropdownMenuContent>

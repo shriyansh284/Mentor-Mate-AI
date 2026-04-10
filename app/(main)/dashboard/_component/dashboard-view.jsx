@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import {
   BarChart,
   Bar,
@@ -11,8 +12,12 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import {
+  ArrowRight,
   BriefcaseIcon,
+  CalendarDays,
+  ExternalLink,
   LineChart,
+  MapPin,
   TrendingUp,
   TrendingDown,
   Brain,
@@ -26,10 +31,13 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { refreshTechEventsAction } from "@/actions/events";
+import EventsCalendar from "./events-calendar";
 import IndustryInsightsChatbot from "./industry-insights-chatbot";
 
-const DashboardView = ({ insights }) => {
+const DashboardView = ({ insights, upcomingEvents = [], eventSummary }) => {
   // Transform salary data for the chart
   const salaryData = insights.salaryRanges.map((range) => ({
     name: range.role,
@@ -222,6 +230,93 @@ const DashboardView = ({ insights }) => {
           </CardContent>
         </Card>
       </div>
+
+      <Card>
+        <CardHeader className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div className="space-y-1">
+            <CardTitle>Upcoming Tech Events</CardTitle>
+            <CardDescription>
+              Fresh hackathons and developer events for your calendar
+            </CardDescription>
+          </div>
+          <Button variant="outline" size="sm" asChild>
+            <Link href="/dashboard#tech-events">
+              Jump to Calendar
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </Button>
+        </CardHeader>
+        <CardContent>
+          {upcomingEvents.length ? (
+            <div className="space-y-4">
+              {upcomingEvents.slice(0, 4).map((event) => (
+                <div
+                  key={event.id}
+                  className="rounded-lg border border-border/60 bg-background/60 p-4"
+                >
+                  <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+                    <div className="space-y-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Badge variant="outline">{event.eventType}</Badge>
+                        <Badge variant="secondary">{event.sourceName}</Badge>
+                        <Badge variant="outline">{event.mode}</Badge>
+                      </div>
+                      <h3 className="text-lg font-semibold">{event.title}</h3>
+                      <div className="flex flex-col gap-2 text-sm text-muted-foreground">
+                        <div className="flex items-center gap-2">
+                          <CalendarDays className="h-4 w-4" />
+                          <span>
+                            {format(new Date(event.startDate), "EEE, dd MMM yyyy")}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <MapPin className="h-4 w-4" />
+                          <span>{event.location || event.mode}</span>
+                        </div>
+                      </div>
+                    </div>
+                    <Button variant="ghost" size="sm" asChild>
+                      <Link
+                        href={event.registrationUrl || event.eventUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Visit
+                        <ExternalLink className="h-4 w-4" />
+                      </Link>
+                    </Button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="rounded-lg border border-dashed p-6 text-sm text-muted-foreground">
+              No synced events yet. Trigger the first sync from the calendar below.
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      <section id="tech-events" className="space-y-4 scroll-mt-28">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div className="space-y-2">
+            <h2 className="text-4xl font-bold gradient-title md:text-5xl">
+              Tech Events Calendar
+            </h2>
+            <p className="max-w-3xl text-muted-foreground">
+              Browse hackathons, AI events, workshops, and developer meetups from
+              multiple public sources in one calendar.
+            </p>
+          </div>
+          <form action={refreshTechEventsAction}>
+            <Button type="submit">Sync Latest Events</Button>
+          </form>
+        </div>
+        <EventsCalendar
+          events={upcomingEvents}
+          summary={eventSummary || { staleAfterHours: 18, nextEventDate: null }}
+        />
+      </section>
 
       <IndustryInsightsChatbot industry={insights.industry} />
     </div>

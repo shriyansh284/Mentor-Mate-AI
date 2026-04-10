@@ -19,6 +19,11 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
  */
 export type User = $Result.DefaultSelection<Prisma.$UserPayload>
 /**
+ * Model TechEvent
+ * 
+ */
+export type TechEvent = $Result.DefaultSelection<Prisma.$TechEventPayload>
+/**
  * Model Assessment
  * 
  */
@@ -181,6 +186,16 @@ export class PrismaClient<
     * ```
     */
   get user(): Prisma.UserDelegate<ExtArgs>;
+
+  /**
+   * `prisma.techEvent`: Exposes CRUD operations for the **TechEvent** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more TechEvents
+    * const techEvents = await prisma.techEvent.findMany()
+    * ```
+    */
+  get techEvent(): Prisma.TechEventDelegate<ExtArgs>;
 
   /**
    * `prisma.assessment`: Exposes CRUD operations for the **Assessment** model.
@@ -683,6 +698,7 @@ export namespace Prisma {
 
   export const ModelName: {
     User: 'User',
+    TechEvent: 'TechEvent',
     Assessment: 'Assessment',
     Resume: 'Resume',
     CoverLetter: 'CoverLetter',
@@ -704,7 +720,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "user" | "assessment" | "resume" | "coverLetter" | "industryInsight" | "chatSession" | "chatMessage"
+      modelProps: "user" | "techEvent" | "assessment" | "resume" | "coverLetter" | "industryInsight" | "chatSession" | "chatMessage"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -775,6 +791,76 @@ export namespace Prisma {
           count: {
             args: Prisma.UserCountArgs<ExtArgs>
             result: $Utils.Optional<UserCountAggregateOutputType> | number
+          }
+        }
+      }
+      TechEvent: {
+        payload: Prisma.$TechEventPayload<ExtArgs>
+        fields: Prisma.TechEventFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TechEventFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TechEventPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TechEventFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TechEventPayload>
+          }
+          findFirst: {
+            args: Prisma.TechEventFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TechEventPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TechEventFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TechEventPayload>
+          }
+          findMany: {
+            args: Prisma.TechEventFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TechEventPayload>[]
+          }
+          create: {
+            args: Prisma.TechEventCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TechEventPayload>
+          }
+          createMany: {
+            args: Prisma.TechEventCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.TechEventCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TechEventPayload>[]
+          }
+          delete: {
+            args: Prisma.TechEventDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TechEventPayload>
+          }
+          update: {
+            args: Prisma.TechEventUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TechEventPayload>
+          }
+          deleteMany: {
+            args: Prisma.TechEventDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TechEventUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.TechEventUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TechEventPayload>
+          }
+          aggregate: {
+            args: Prisma.TechEventAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTechEvent>
+          }
+          groupBy: {
+            args: Prisma.TechEventGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TechEventGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TechEventCountArgs<ExtArgs>
+            result: $Utils.Optional<TechEventCountAggregateOutputType> | number
           }
         }
       }
@@ -2609,6 +2695,1084 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: UserInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model TechEvent
+   */
+
+  export type AggregateTechEvent = {
+    _count: TechEventCountAggregateOutputType | null
+    _min: TechEventMinAggregateOutputType | null
+    _max: TechEventMaxAggregateOutputType | null
+  }
+
+  export type TechEventMinAggregateOutputType = {
+    id: string | null
+    slug: string | null
+    sourceId: string | null
+    sourceName: string | null
+    sourceEventId: string | null
+    title: string | null
+    summary: string | null
+    eventUrl: string | null
+    registrationUrl: string | null
+    organizer: string | null
+    eventType: string | null
+    mode: string | null
+    location: string | null
+    city: string | null
+    country: string | null
+    timezone: string | null
+    startDate: Date | null
+    endDate: Date | null
+    lastSyncedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TechEventMaxAggregateOutputType = {
+    id: string | null
+    slug: string | null
+    sourceId: string | null
+    sourceName: string | null
+    sourceEventId: string | null
+    title: string | null
+    summary: string | null
+    eventUrl: string | null
+    registrationUrl: string | null
+    organizer: string | null
+    eventType: string | null
+    mode: string | null
+    location: string | null
+    city: string | null
+    country: string | null
+    timezone: string | null
+    startDate: Date | null
+    endDate: Date | null
+    lastSyncedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TechEventCountAggregateOutputType = {
+    id: number
+    slug: number
+    sourceId: number
+    sourceName: number
+    sourceEventId: number
+    title: number
+    summary: number
+    eventUrl: number
+    registrationUrl: number
+    organizer: number
+    eventType: number
+    mode: number
+    location: number
+    city: number
+    country: number
+    timezone: number
+    tags: number
+    startDate: number
+    endDate: number
+    lastSyncedAt: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type TechEventMinAggregateInputType = {
+    id?: true
+    slug?: true
+    sourceId?: true
+    sourceName?: true
+    sourceEventId?: true
+    title?: true
+    summary?: true
+    eventUrl?: true
+    registrationUrl?: true
+    organizer?: true
+    eventType?: true
+    mode?: true
+    location?: true
+    city?: true
+    country?: true
+    timezone?: true
+    startDate?: true
+    endDate?: true
+    lastSyncedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TechEventMaxAggregateInputType = {
+    id?: true
+    slug?: true
+    sourceId?: true
+    sourceName?: true
+    sourceEventId?: true
+    title?: true
+    summary?: true
+    eventUrl?: true
+    registrationUrl?: true
+    organizer?: true
+    eventType?: true
+    mode?: true
+    location?: true
+    city?: true
+    country?: true
+    timezone?: true
+    startDate?: true
+    endDate?: true
+    lastSyncedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type TechEventCountAggregateInputType = {
+    id?: true
+    slug?: true
+    sourceId?: true
+    sourceName?: true
+    sourceEventId?: true
+    title?: true
+    summary?: true
+    eventUrl?: true
+    registrationUrl?: true
+    organizer?: true
+    eventType?: true
+    mode?: true
+    location?: true
+    city?: true
+    country?: true
+    timezone?: true
+    tags?: true
+    startDate?: true
+    endDate?: true
+    lastSyncedAt?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type TechEventAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TechEvent to aggregate.
+     */
+    where?: TechEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TechEvents to fetch.
+     */
+    orderBy?: TechEventOrderByWithRelationInput | TechEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TechEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TechEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TechEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned TechEvents
+    **/
+    _count?: true | TechEventCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TechEventMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TechEventMaxAggregateInputType
+  }
+
+  export type GetTechEventAggregateType<T extends TechEventAggregateArgs> = {
+        [P in keyof T & keyof AggregateTechEvent]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTechEvent[P]>
+      : GetScalarType<T[P], AggregateTechEvent[P]>
+  }
+
+
+
+
+  export type TechEventGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TechEventWhereInput
+    orderBy?: TechEventOrderByWithAggregationInput | TechEventOrderByWithAggregationInput[]
+    by: TechEventScalarFieldEnum[] | TechEventScalarFieldEnum
+    having?: TechEventScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TechEventCountAggregateInputType | true
+    _min?: TechEventMinAggregateInputType
+    _max?: TechEventMaxAggregateInputType
+  }
+
+  export type TechEventGroupByOutputType = {
+    id: string
+    slug: string
+    sourceId: string
+    sourceName: string
+    sourceEventId: string | null
+    title: string
+    summary: string | null
+    eventUrl: string
+    registrationUrl: string | null
+    organizer: string | null
+    eventType: string
+    mode: string
+    location: string | null
+    city: string | null
+    country: string | null
+    timezone: string | null
+    tags: string[]
+    startDate: Date
+    endDate: Date | null
+    lastSyncedAt: Date
+    createdAt: Date
+    updatedAt: Date
+    _count: TechEventCountAggregateOutputType | null
+    _min: TechEventMinAggregateOutputType | null
+    _max: TechEventMaxAggregateOutputType | null
+  }
+
+  type GetTechEventGroupByPayload<T extends TechEventGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TechEventGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TechEventGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TechEventGroupByOutputType[P]>
+            : GetScalarType<T[P], TechEventGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TechEventSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    slug?: boolean
+    sourceId?: boolean
+    sourceName?: boolean
+    sourceEventId?: boolean
+    title?: boolean
+    summary?: boolean
+    eventUrl?: boolean
+    registrationUrl?: boolean
+    organizer?: boolean
+    eventType?: boolean
+    mode?: boolean
+    location?: boolean
+    city?: boolean
+    country?: boolean
+    timezone?: boolean
+    tags?: boolean
+    startDate?: boolean
+    endDate?: boolean
+    lastSyncedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["techEvent"]>
+
+  export type TechEventSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    slug?: boolean
+    sourceId?: boolean
+    sourceName?: boolean
+    sourceEventId?: boolean
+    title?: boolean
+    summary?: boolean
+    eventUrl?: boolean
+    registrationUrl?: boolean
+    organizer?: boolean
+    eventType?: boolean
+    mode?: boolean
+    location?: boolean
+    city?: boolean
+    country?: boolean
+    timezone?: boolean
+    tags?: boolean
+    startDate?: boolean
+    endDate?: boolean
+    lastSyncedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["techEvent"]>
+
+  export type TechEventSelectScalar = {
+    id?: boolean
+    slug?: boolean
+    sourceId?: boolean
+    sourceName?: boolean
+    sourceEventId?: boolean
+    title?: boolean
+    summary?: boolean
+    eventUrl?: boolean
+    registrationUrl?: boolean
+    organizer?: boolean
+    eventType?: boolean
+    mode?: boolean
+    location?: boolean
+    city?: boolean
+    country?: boolean
+    timezone?: boolean
+    tags?: boolean
+    startDate?: boolean
+    endDate?: boolean
+    lastSyncedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+
+  export type $TechEventPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "TechEvent"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      slug: string
+      sourceId: string
+      sourceName: string
+      sourceEventId: string | null
+      title: string
+      summary: string | null
+      eventUrl: string
+      registrationUrl: string | null
+      organizer: string | null
+      eventType: string
+      mode: string
+      location: string | null
+      city: string | null
+      country: string | null
+      timezone: string | null
+      tags: string[]
+      startDate: Date
+      endDate: Date | null
+      lastSyncedAt: Date
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["techEvent"]>
+    composites: {}
+  }
+
+  type TechEventGetPayload<S extends boolean | null | undefined | TechEventDefaultArgs> = $Result.GetResult<Prisma.$TechEventPayload, S>
+
+  type TechEventCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<TechEventFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: TechEventCountAggregateInputType | true
+    }
+
+  export interface TechEventDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TechEvent'], meta: { name: 'TechEvent' } }
+    /**
+     * Find zero or one TechEvent that matches the filter.
+     * @param {TechEventFindUniqueArgs} args - Arguments to find a TechEvent
+     * @example
+     * // Get one TechEvent
+     * const techEvent = await prisma.techEvent.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TechEventFindUniqueArgs>(args: SelectSubset<T, TechEventFindUniqueArgs<ExtArgs>>): Prisma__TechEventClient<$Result.GetResult<Prisma.$TechEventPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one TechEvent that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {TechEventFindUniqueOrThrowArgs} args - Arguments to find a TechEvent
+     * @example
+     * // Get one TechEvent
+     * const techEvent = await prisma.techEvent.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TechEventFindUniqueOrThrowArgs>(args: SelectSubset<T, TechEventFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TechEventClient<$Result.GetResult<Prisma.$TechEventPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first TechEvent that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TechEventFindFirstArgs} args - Arguments to find a TechEvent
+     * @example
+     * // Get one TechEvent
+     * const techEvent = await prisma.techEvent.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TechEventFindFirstArgs>(args?: SelectSubset<T, TechEventFindFirstArgs<ExtArgs>>): Prisma__TechEventClient<$Result.GetResult<Prisma.$TechEventPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first TechEvent that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TechEventFindFirstOrThrowArgs} args - Arguments to find a TechEvent
+     * @example
+     * // Get one TechEvent
+     * const techEvent = await prisma.techEvent.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TechEventFindFirstOrThrowArgs>(args?: SelectSubset<T, TechEventFindFirstOrThrowArgs<ExtArgs>>): Prisma__TechEventClient<$Result.GetResult<Prisma.$TechEventPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more TechEvents that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TechEventFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all TechEvents
+     * const techEvents = await prisma.techEvent.findMany()
+     * 
+     * // Get first 10 TechEvents
+     * const techEvents = await prisma.techEvent.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const techEventWithIdOnly = await prisma.techEvent.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends TechEventFindManyArgs>(args?: SelectSubset<T, TechEventFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TechEventPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a TechEvent.
+     * @param {TechEventCreateArgs} args - Arguments to create a TechEvent.
+     * @example
+     * // Create one TechEvent
+     * const TechEvent = await prisma.techEvent.create({
+     *   data: {
+     *     // ... data to create a TechEvent
+     *   }
+     * })
+     * 
+     */
+    create<T extends TechEventCreateArgs>(args: SelectSubset<T, TechEventCreateArgs<ExtArgs>>): Prisma__TechEventClient<$Result.GetResult<Prisma.$TechEventPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many TechEvents.
+     * @param {TechEventCreateManyArgs} args - Arguments to create many TechEvents.
+     * @example
+     * // Create many TechEvents
+     * const techEvent = await prisma.techEvent.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TechEventCreateManyArgs>(args?: SelectSubset<T, TechEventCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many TechEvents and returns the data saved in the database.
+     * @param {TechEventCreateManyAndReturnArgs} args - Arguments to create many TechEvents.
+     * @example
+     * // Create many TechEvents
+     * const techEvent = await prisma.techEvent.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many TechEvents and only return the `id`
+     * const techEventWithIdOnly = await prisma.techEvent.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends TechEventCreateManyAndReturnArgs>(args?: SelectSubset<T, TechEventCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TechEventPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a TechEvent.
+     * @param {TechEventDeleteArgs} args - Arguments to delete one TechEvent.
+     * @example
+     * // Delete one TechEvent
+     * const TechEvent = await prisma.techEvent.delete({
+     *   where: {
+     *     // ... filter to delete one TechEvent
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TechEventDeleteArgs>(args: SelectSubset<T, TechEventDeleteArgs<ExtArgs>>): Prisma__TechEventClient<$Result.GetResult<Prisma.$TechEventPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one TechEvent.
+     * @param {TechEventUpdateArgs} args - Arguments to update one TechEvent.
+     * @example
+     * // Update one TechEvent
+     * const techEvent = await prisma.techEvent.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TechEventUpdateArgs>(args: SelectSubset<T, TechEventUpdateArgs<ExtArgs>>): Prisma__TechEventClient<$Result.GetResult<Prisma.$TechEventPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more TechEvents.
+     * @param {TechEventDeleteManyArgs} args - Arguments to filter TechEvents to delete.
+     * @example
+     * // Delete a few TechEvents
+     * const { count } = await prisma.techEvent.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TechEventDeleteManyArgs>(args?: SelectSubset<T, TechEventDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TechEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TechEventUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many TechEvents
+     * const techEvent = await prisma.techEvent.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TechEventUpdateManyArgs>(args: SelectSubset<T, TechEventUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one TechEvent.
+     * @param {TechEventUpsertArgs} args - Arguments to update or create a TechEvent.
+     * @example
+     * // Update or create a TechEvent
+     * const techEvent = await prisma.techEvent.upsert({
+     *   create: {
+     *     // ... data to create a TechEvent
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the TechEvent we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TechEventUpsertArgs>(args: SelectSubset<T, TechEventUpsertArgs<ExtArgs>>): Prisma__TechEventClient<$Result.GetResult<Prisma.$TechEventPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of TechEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TechEventCountArgs} args - Arguments to filter TechEvents to count.
+     * @example
+     * // Count the number of TechEvents
+     * const count = await prisma.techEvent.count({
+     *   where: {
+     *     // ... the filter for the TechEvents we want to count
+     *   }
+     * })
+    **/
+    count<T extends TechEventCountArgs>(
+      args?: Subset<T, TechEventCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TechEventCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a TechEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TechEventAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TechEventAggregateArgs>(args: Subset<T, TechEventAggregateArgs>): Prisma.PrismaPromise<GetTechEventAggregateType<T>>
+
+    /**
+     * Group by TechEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TechEventGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TechEventGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TechEventGroupByArgs['orderBy'] }
+        : { orderBy?: TechEventGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TechEventGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTechEventGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the TechEvent model
+   */
+  readonly fields: TechEventFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for TechEvent.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TechEventClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the TechEvent model
+   */ 
+  interface TechEventFieldRefs {
+    readonly id: FieldRef<"TechEvent", 'String'>
+    readonly slug: FieldRef<"TechEvent", 'String'>
+    readonly sourceId: FieldRef<"TechEvent", 'String'>
+    readonly sourceName: FieldRef<"TechEvent", 'String'>
+    readonly sourceEventId: FieldRef<"TechEvent", 'String'>
+    readonly title: FieldRef<"TechEvent", 'String'>
+    readonly summary: FieldRef<"TechEvent", 'String'>
+    readonly eventUrl: FieldRef<"TechEvent", 'String'>
+    readonly registrationUrl: FieldRef<"TechEvent", 'String'>
+    readonly organizer: FieldRef<"TechEvent", 'String'>
+    readonly eventType: FieldRef<"TechEvent", 'String'>
+    readonly mode: FieldRef<"TechEvent", 'String'>
+    readonly location: FieldRef<"TechEvent", 'String'>
+    readonly city: FieldRef<"TechEvent", 'String'>
+    readonly country: FieldRef<"TechEvent", 'String'>
+    readonly timezone: FieldRef<"TechEvent", 'String'>
+    readonly tags: FieldRef<"TechEvent", 'String[]'>
+    readonly startDate: FieldRef<"TechEvent", 'DateTime'>
+    readonly endDate: FieldRef<"TechEvent", 'DateTime'>
+    readonly lastSyncedAt: FieldRef<"TechEvent", 'DateTime'>
+    readonly createdAt: FieldRef<"TechEvent", 'DateTime'>
+    readonly updatedAt: FieldRef<"TechEvent", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * TechEvent findUnique
+   */
+  export type TechEventFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TechEvent
+     */
+    select?: TechEventSelect<ExtArgs> | null
+    /**
+     * Filter, which TechEvent to fetch.
+     */
+    where: TechEventWhereUniqueInput
+  }
+
+  /**
+   * TechEvent findUniqueOrThrow
+   */
+  export type TechEventFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TechEvent
+     */
+    select?: TechEventSelect<ExtArgs> | null
+    /**
+     * Filter, which TechEvent to fetch.
+     */
+    where: TechEventWhereUniqueInput
+  }
+
+  /**
+   * TechEvent findFirst
+   */
+  export type TechEventFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TechEvent
+     */
+    select?: TechEventSelect<ExtArgs> | null
+    /**
+     * Filter, which TechEvent to fetch.
+     */
+    where?: TechEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TechEvents to fetch.
+     */
+    orderBy?: TechEventOrderByWithRelationInput | TechEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TechEvents.
+     */
+    cursor?: TechEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TechEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TechEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TechEvents.
+     */
+    distinct?: TechEventScalarFieldEnum | TechEventScalarFieldEnum[]
+  }
+
+  /**
+   * TechEvent findFirstOrThrow
+   */
+  export type TechEventFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TechEvent
+     */
+    select?: TechEventSelect<ExtArgs> | null
+    /**
+     * Filter, which TechEvent to fetch.
+     */
+    where?: TechEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TechEvents to fetch.
+     */
+    orderBy?: TechEventOrderByWithRelationInput | TechEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TechEvents.
+     */
+    cursor?: TechEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TechEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TechEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TechEvents.
+     */
+    distinct?: TechEventScalarFieldEnum | TechEventScalarFieldEnum[]
+  }
+
+  /**
+   * TechEvent findMany
+   */
+  export type TechEventFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TechEvent
+     */
+    select?: TechEventSelect<ExtArgs> | null
+    /**
+     * Filter, which TechEvents to fetch.
+     */
+    where?: TechEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TechEvents to fetch.
+     */
+    orderBy?: TechEventOrderByWithRelationInput | TechEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing TechEvents.
+     */
+    cursor?: TechEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TechEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TechEvents.
+     */
+    skip?: number
+    distinct?: TechEventScalarFieldEnum | TechEventScalarFieldEnum[]
+  }
+
+  /**
+   * TechEvent create
+   */
+  export type TechEventCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TechEvent
+     */
+    select?: TechEventSelect<ExtArgs> | null
+    /**
+     * The data needed to create a TechEvent.
+     */
+    data: XOR<TechEventCreateInput, TechEventUncheckedCreateInput>
+  }
+
+  /**
+   * TechEvent createMany
+   */
+  export type TechEventCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many TechEvents.
+     */
+    data: TechEventCreateManyInput | TechEventCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * TechEvent createManyAndReturn
+   */
+  export type TechEventCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TechEvent
+     */
+    select?: TechEventSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many TechEvents.
+     */
+    data: TechEventCreateManyInput | TechEventCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * TechEvent update
+   */
+  export type TechEventUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TechEvent
+     */
+    select?: TechEventSelect<ExtArgs> | null
+    /**
+     * The data needed to update a TechEvent.
+     */
+    data: XOR<TechEventUpdateInput, TechEventUncheckedUpdateInput>
+    /**
+     * Choose, which TechEvent to update.
+     */
+    where: TechEventWhereUniqueInput
+  }
+
+  /**
+   * TechEvent updateMany
+   */
+  export type TechEventUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update TechEvents.
+     */
+    data: XOR<TechEventUpdateManyMutationInput, TechEventUncheckedUpdateManyInput>
+    /**
+     * Filter which TechEvents to update
+     */
+    where?: TechEventWhereInput
+  }
+
+  /**
+   * TechEvent upsert
+   */
+  export type TechEventUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TechEvent
+     */
+    select?: TechEventSelect<ExtArgs> | null
+    /**
+     * The filter to search for the TechEvent to update in case it exists.
+     */
+    where: TechEventWhereUniqueInput
+    /**
+     * In case the TechEvent found by the `where` argument doesn't exist, create a new TechEvent with this data.
+     */
+    create: XOR<TechEventCreateInput, TechEventUncheckedCreateInput>
+    /**
+     * In case the TechEvent was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TechEventUpdateInput, TechEventUncheckedUpdateInput>
+  }
+
+  /**
+   * TechEvent delete
+   */
+  export type TechEventDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TechEvent
+     */
+    select?: TechEventSelect<ExtArgs> | null
+    /**
+     * Filter which TechEvent to delete.
+     */
+    where: TechEventWhereUniqueInput
+  }
+
+  /**
+   * TechEvent deleteMany
+   */
+  export type TechEventDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TechEvents to delete
+     */
+    where?: TechEventWhereInput
+  }
+
+  /**
+   * TechEvent without action
+   */
+  export type TechEventDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TechEvent
+     */
+    select?: TechEventSelect<ExtArgs> | null
   }
 
 
@@ -8552,6 +9716,34 @@ export namespace Prisma {
   export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
+  export const TechEventScalarFieldEnum: {
+    id: 'id',
+    slug: 'slug',
+    sourceId: 'sourceId',
+    sourceName: 'sourceName',
+    sourceEventId: 'sourceEventId',
+    title: 'title',
+    summary: 'summary',
+    eventUrl: 'eventUrl',
+    registrationUrl: 'registrationUrl',
+    organizer: 'organizer',
+    eventType: 'eventType',
+    mode: 'mode',
+    location: 'location',
+    city: 'city',
+    country: 'country',
+    timezone: 'timezone',
+    tags: 'tags',
+    startDate: 'startDate',
+    endDate: 'endDate',
+    lastSyncedAt: 'lastSyncedAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type TechEventScalarFieldEnum = (typeof TechEventScalarFieldEnum)[keyof typeof TechEventScalarFieldEnum]
+
+
   export const AssessmentScalarFieldEnum: {
     id: 'id',
     userId: 'userId',
@@ -8849,6 +10041,143 @@ export namespace Prisma {
     bio?: StringNullableWithAggregatesFilter<"User"> | string | null
     experience?: IntNullableWithAggregatesFilter<"User"> | number | null
     skills?: StringNullableListFilter<"User">
+  }
+
+  export type TechEventWhereInput = {
+    AND?: TechEventWhereInput | TechEventWhereInput[]
+    OR?: TechEventWhereInput[]
+    NOT?: TechEventWhereInput | TechEventWhereInput[]
+    id?: StringFilter<"TechEvent"> | string
+    slug?: StringFilter<"TechEvent"> | string
+    sourceId?: StringFilter<"TechEvent"> | string
+    sourceName?: StringFilter<"TechEvent"> | string
+    sourceEventId?: StringNullableFilter<"TechEvent"> | string | null
+    title?: StringFilter<"TechEvent"> | string
+    summary?: StringNullableFilter<"TechEvent"> | string | null
+    eventUrl?: StringFilter<"TechEvent"> | string
+    registrationUrl?: StringNullableFilter<"TechEvent"> | string | null
+    organizer?: StringNullableFilter<"TechEvent"> | string | null
+    eventType?: StringFilter<"TechEvent"> | string
+    mode?: StringFilter<"TechEvent"> | string
+    location?: StringNullableFilter<"TechEvent"> | string | null
+    city?: StringNullableFilter<"TechEvent"> | string | null
+    country?: StringNullableFilter<"TechEvent"> | string | null
+    timezone?: StringNullableFilter<"TechEvent"> | string | null
+    tags?: StringNullableListFilter<"TechEvent">
+    startDate?: DateTimeFilter<"TechEvent"> | Date | string
+    endDate?: DateTimeNullableFilter<"TechEvent"> | Date | string | null
+    lastSyncedAt?: DateTimeFilter<"TechEvent"> | Date | string
+    createdAt?: DateTimeFilter<"TechEvent"> | Date | string
+    updatedAt?: DateTimeFilter<"TechEvent"> | Date | string
+  }
+
+  export type TechEventOrderByWithRelationInput = {
+    id?: SortOrder
+    slug?: SortOrder
+    sourceId?: SortOrder
+    sourceName?: SortOrder
+    sourceEventId?: SortOrderInput | SortOrder
+    title?: SortOrder
+    summary?: SortOrderInput | SortOrder
+    eventUrl?: SortOrder
+    registrationUrl?: SortOrderInput | SortOrder
+    organizer?: SortOrderInput | SortOrder
+    eventType?: SortOrder
+    mode?: SortOrder
+    location?: SortOrderInput | SortOrder
+    city?: SortOrderInput | SortOrder
+    country?: SortOrderInput | SortOrder
+    timezone?: SortOrderInput | SortOrder
+    tags?: SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrderInput | SortOrder
+    lastSyncedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TechEventWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    slug?: string
+    AND?: TechEventWhereInput | TechEventWhereInput[]
+    OR?: TechEventWhereInput[]
+    NOT?: TechEventWhereInput | TechEventWhereInput[]
+    sourceId?: StringFilter<"TechEvent"> | string
+    sourceName?: StringFilter<"TechEvent"> | string
+    sourceEventId?: StringNullableFilter<"TechEvent"> | string | null
+    title?: StringFilter<"TechEvent"> | string
+    summary?: StringNullableFilter<"TechEvent"> | string | null
+    eventUrl?: StringFilter<"TechEvent"> | string
+    registrationUrl?: StringNullableFilter<"TechEvent"> | string | null
+    organizer?: StringNullableFilter<"TechEvent"> | string | null
+    eventType?: StringFilter<"TechEvent"> | string
+    mode?: StringFilter<"TechEvent"> | string
+    location?: StringNullableFilter<"TechEvent"> | string | null
+    city?: StringNullableFilter<"TechEvent"> | string | null
+    country?: StringNullableFilter<"TechEvent"> | string | null
+    timezone?: StringNullableFilter<"TechEvent"> | string | null
+    tags?: StringNullableListFilter<"TechEvent">
+    startDate?: DateTimeFilter<"TechEvent"> | Date | string
+    endDate?: DateTimeNullableFilter<"TechEvent"> | Date | string | null
+    lastSyncedAt?: DateTimeFilter<"TechEvent"> | Date | string
+    createdAt?: DateTimeFilter<"TechEvent"> | Date | string
+    updatedAt?: DateTimeFilter<"TechEvent"> | Date | string
+  }, "id" | "slug">
+
+  export type TechEventOrderByWithAggregationInput = {
+    id?: SortOrder
+    slug?: SortOrder
+    sourceId?: SortOrder
+    sourceName?: SortOrder
+    sourceEventId?: SortOrderInput | SortOrder
+    title?: SortOrder
+    summary?: SortOrderInput | SortOrder
+    eventUrl?: SortOrder
+    registrationUrl?: SortOrderInput | SortOrder
+    organizer?: SortOrderInput | SortOrder
+    eventType?: SortOrder
+    mode?: SortOrder
+    location?: SortOrderInput | SortOrder
+    city?: SortOrderInput | SortOrder
+    country?: SortOrderInput | SortOrder
+    timezone?: SortOrderInput | SortOrder
+    tags?: SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrderInput | SortOrder
+    lastSyncedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: TechEventCountOrderByAggregateInput
+    _max?: TechEventMaxOrderByAggregateInput
+    _min?: TechEventMinOrderByAggregateInput
+  }
+
+  export type TechEventScalarWhereWithAggregatesInput = {
+    AND?: TechEventScalarWhereWithAggregatesInput | TechEventScalarWhereWithAggregatesInput[]
+    OR?: TechEventScalarWhereWithAggregatesInput[]
+    NOT?: TechEventScalarWhereWithAggregatesInput | TechEventScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"TechEvent"> | string
+    slug?: StringWithAggregatesFilter<"TechEvent"> | string
+    sourceId?: StringWithAggregatesFilter<"TechEvent"> | string
+    sourceName?: StringWithAggregatesFilter<"TechEvent"> | string
+    sourceEventId?: StringNullableWithAggregatesFilter<"TechEvent"> | string | null
+    title?: StringWithAggregatesFilter<"TechEvent"> | string
+    summary?: StringNullableWithAggregatesFilter<"TechEvent"> | string | null
+    eventUrl?: StringWithAggregatesFilter<"TechEvent"> | string
+    registrationUrl?: StringNullableWithAggregatesFilter<"TechEvent"> | string | null
+    organizer?: StringNullableWithAggregatesFilter<"TechEvent"> | string | null
+    eventType?: StringWithAggregatesFilter<"TechEvent"> | string
+    mode?: StringWithAggregatesFilter<"TechEvent"> | string
+    location?: StringNullableWithAggregatesFilter<"TechEvent"> | string | null
+    city?: StringNullableWithAggregatesFilter<"TechEvent"> | string | null
+    country?: StringNullableWithAggregatesFilter<"TechEvent"> | string | null
+    timezone?: StringNullableWithAggregatesFilter<"TechEvent"> | string | null
+    tags?: StringNullableListFilter<"TechEvent">
+    startDate?: DateTimeWithAggregatesFilter<"TechEvent"> | Date | string
+    endDate?: DateTimeNullableWithAggregatesFilter<"TechEvent"> | Date | string | null
+    lastSyncedAt?: DateTimeWithAggregatesFilter<"TechEvent"> | Date | string
+    createdAt?: DateTimeWithAggregatesFilter<"TechEvent"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"TechEvent"> | Date | string
   }
 
   export type AssessmentWhereInput = {
@@ -9381,6 +10710,181 @@ export namespace Prisma {
     bio?: NullableStringFieldUpdateOperationsInput | string | null
     experience?: NullableIntFieldUpdateOperationsInput | number | null
     skills?: UserUpdateskillsInput | string[]
+  }
+
+  export type TechEventCreateInput = {
+    id?: string
+    slug: string
+    sourceId: string
+    sourceName: string
+    sourceEventId?: string | null
+    title: string
+    summary?: string | null
+    eventUrl: string
+    registrationUrl?: string | null
+    organizer?: string | null
+    eventType?: string
+    mode?: string
+    location?: string | null
+    city?: string | null
+    country?: string | null
+    timezone?: string | null
+    tags?: TechEventCreatetagsInput | string[]
+    startDate: Date | string
+    endDate?: Date | string | null
+    lastSyncedAt?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TechEventUncheckedCreateInput = {
+    id?: string
+    slug: string
+    sourceId: string
+    sourceName: string
+    sourceEventId?: string | null
+    title: string
+    summary?: string | null
+    eventUrl: string
+    registrationUrl?: string | null
+    organizer?: string | null
+    eventType?: string
+    mode?: string
+    location?: string | null
+    city?: string | null
+    country?: string | null
+    timezone?: string | null
+    tags?: TechEventCreatetagsInput | string[]
+    startDate: Date | string
+    endDate?: Date | string | null
+    lastSyncedAt?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TechEventUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    sourceId?: StringFieldUpdateOperationsInput | string
+    sourceName?: StringFieldUpdateOperationsInput | string
+    sourceEventId?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    eventUrl?: StringFieldUpdateOperationsInput | string
+    registrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    organizer?: NullableStringFieldUpdateOperationsInput | string | null
+    eventType?: StringFieldUpdateOperationsInput | string
+    mode?: StringFieldUpdateOperationsInput | string
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    timezone?: NullableStringFieldUpdateOperationsInput | string | null
+    tags?: TechEventUpdatetagsInput | string[]
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastSyncedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TechEventUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    sourceId?: StringFieldUpdateOperationsInput | string
+    sourceName?: StringFieldUpdateOperationsInput | string
+    sourceEventId?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    eventUrl?: StringFieldUpdateOperationsInput | string
+    registrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    organizer?: NullableStringFieldUpdateOperationsInput | string | null
+    eventType?: StringFieldUpdateOperationsInput | string
+    mode?: StringFieldUpdateOperationsInput | string
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    timezone?: NullableStringFieldUpdateOperationsInput | string | null
+    tags?: TechEventUpdatetagsInput | string[]
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastSyncedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TechEventCreateManyInput = {
+    id?: string
+    slug: string
+    sourceId: string
+    sourceName: string
+    sourceEventId?: string | null
+    title: string
+    summary?: string | null
+    eventUrl: string
+    registrationUrl?: string | null
+    organizer?: string | null
+    eventType?: string
+    mode?: string
+    location?: string | null
+    city?: string | null
+    country?: string | null
+    timezone?: string | null
+    tags?: TechEventCreatetagsInput | string[]
+    startDate: Date | string
+    endDate?: Date | string | null
+    lastSyncedAt?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TechEventUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    sourceId?: StringFieldUpdateOperationsInput | string
+    sourceName?: StringFieldUpdateOperationsInput | string
+    sourceEventId?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    eventUrl?: StringFieldUpdateOperationsInput | string
+    registrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    organizer?: NullableStringFieldUpdateOperationsInput | string | null
+    eventType?: StringFieldUpdateOperationsInput | string
+    mode?: StringFieldUpdateOperationsInput | string
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    timezone?: NullableStringFieldUpdateOperationsInput | string | null
+    tags?: TechEventUpdatetagsInput | string[]
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastSyncedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TechEventUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    sourceId?: StringFieldUpdateOperationsInput | string
+    sourceName?: StringFieldUpdateOperationsInput | string
+    sourceEventId?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    eventUrl?: StringFieldUpdateOperationsInput | string
+    registrationUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    organizer?: NullableStringFieldUpdateOperationsInput | string | null
+    eventType?: StringFieldUpdateOperationsInput | string
+    mode?: StringFieldUpdateOperationsInput | string
+    location?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    timezone?: NullableStringFieldUpdateOperationsInput | string | null
+    tags?: TechEventUpdatetagsInput | string[]
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastSyncedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AssessmentCreateInput = {
@@ -10053,6 +11557,104 @@ export namespace Prisma {
     _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
+  export type DateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
+  export type TechEventCountOrderByAggregateInput = {
+    id?: SortOrder
+    slug?: SortOrder
+    sourceId?: SortOrder
+    sourceName?: SortOrder
+    sourceEventId?: SortOrder
+    title?: SortOrder
+    summary?: SortOrder
+    eventUrl?: SortOrder
+    registrationUrl?: SortOrder
+    organizer?: SortOrder
+    eventType?: SortOrder
+    mode?: SortOrder
+    location?: SortOrder
+    city?: SortOrder
+    country?: SortOrder
+    timezone?: SortOrder
+    tags?: SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrder
+    lastSyncedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TechEventMaxOrderByAggregateInput = {
+    id?: SortOrder
+    slug?: SortOrder
+    sourceId?: SortOrder
+    sourceName?: SortOrder
+    sourceEventId?: SortOrder
+    title?: SortOrder
+    summary?: SortOrder
+    eventUrl?: SortOrder
+    registrationUrl?: SortOrder
+    organizer?: SortOrder
+    eventType?: SortOrder
+    mode?: SortOrder
+    location?: SortOrder
+    city?: SortOrder
+    country?: SortOrder
+    timezone?: SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrder
+    lastSyncedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TechEventMinOrderByAggregateInput = {
+    id?: SortOrder
+    slug?: SortOrder
+    sourceId?: SortOrder
+    sourceName?: SortOrder
+    sourceEventId?: SortOrder
+    title?: SortOrder
+    summary?: SortOrder
+    eventUrl?: SortOrder
+    registrationUrl?: SortOrder
+    organizer?: SortOrder
+    eventType?: SortOrder
+    mode?: SortOrder
+    location?: SortOrder
+    city?: SortOrder
+    country?: SortOrder
+    timezone?: SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrder
+    lastSyncedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
   export type FloatFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel>
     in?: number[] | ListFloatFieldRefInput<$PrismaModel>
@@ -10605,6 +12207,19 @@ export namespace Prisma {
     deleteMany?: ChatSessionScalarWhereInput | ChatSessionScalarWhereInput[]
   }
 
+  export type TechEventCreatetagsInput = {
+    set: string[]
+  }
+
+  export type TechEventUpdatetagsInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type NullableDateTimeFieldUpdateOperationsInput = {
+    set?: Date | string | null
+  }
+
   export type AssessmentCreatequestionsInput = {
     set: InputJsonValue[]
   }
@@ -10954,6 +12569,31 @@ export namespace Prisma {
     gt?: number | FloatFieldRefInput<$PrismaModel>
     gte?: number | FloatFieldRefInput<$PrismaModel>
     not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
+  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type NestedFloatFilter<$PrismaModel = never> = {
@@ -12067,6 +13707,10 @@ export namespace Prisma {
      * @deprecated Use UserDefaultArgs instead
      */
     export type UserArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = UserDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use TechEventDefaultArgs instead
+     */
+    export type TechEventArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = TechEventDefaultArgs<ExtArgs>
     /**
      * @deprecated Use AssessmentDefaultArgs instead
      */
